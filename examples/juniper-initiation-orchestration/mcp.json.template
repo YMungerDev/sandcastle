@@ -1,0 +1,28 @@
+{
+  "//": "TEMPLATE — copy to the JUNIPER REPO ROOT as `.mcp.json` and fill in your real",
+  "//_1": "S&P Global / Kensho MCP server. Claude Code (the agent sandcastle launches)",
+  "//_2": "reads project-scope .mcp.json and exposes the tools as mcp__S_P_Global__<tool>,",
+  "//_3": "which is what the initiation skill calls (get_info_from_identifiers, etc.).",
+  "//_4": "Keep the server key named `S_P_Global` so the tool prefix matches.",
+  "//_5": "Use ONE of the two shapes below (delete the other).",
+
+  "mcpServers": {
+    "S_P_Global": {
+      "//_http": "Shape A — remote HTTP/SSE server (fill in url; add auth if needed).",
+      "type": "http",
+      "url": "https://YOUR-SP-GLOBAL-MCP-ENDPOINT/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SP_GLOBAL_MCP_TOKEN}"
+      }
+    },
+
+    "S_P_Global_stdio_example": {
+      "//_stdio": "Shape B — local stdio server launched by a command. Delete if using HTTP.",
+      "command": "npx",
+      "args": ["-y", "your-sp-global-mcp-package"],
+      "env": {
+        "SP_GLOBAL_API_KEY": "${SP_GLOBAL_MCP_TOKEN}"
+      }
+    }
+  }
+}
